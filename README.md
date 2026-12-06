@@ -12,7 +12,7 @@ dynamically generated SQL (no hardcoded query templates) with safety guardrails.
 │  frontend    │  HTTP  │  backend          │  HTTP  │  ai                 │
 │  Next.js     │ ─────▶ │  Express + TS     │ ─────▶ │  FastAPI + Groq     │
 │  (port 3000) │        │  Clean Arch + DI  │        │  (port 8000)        │
-│              │ ◀───── │  (port 4000)      │ ◀───── │  Llama (prompting)  │
+│              │ ◀───── │  (port 4000)      │ ◀───── │  gpt-oss (prompting)│
 └─────────────┘        └─────────┬─────────┘        └────────────────────┘
                                   │
                                   ▼
@@ -27,7 +27,7 @@ dynamically generated SQL (no hardcoded query templates) with safety guardrails.
   conversation session store, and **all SQL safety guardrails**. The AI service is
   stateless and never touches the database directly.
 - **ai** — Python FastAPI service. Pure prompt engineering + context management
-  (no RAG, no fine-tuning) using Groq's Llama models for:
+  (no RAG, no fine-tuning) using models served by Groq (`openai/gpt-oss-120b` / `openai/gpt-oss-20b`) for:
   1. Intent classification (`data_query` / `general` / `clarification`)
   2. Natural-language → SQL generation
   3. Turning raw query results into a friendly Indonesian answer
