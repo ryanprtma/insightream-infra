@@ -17,6 +17,16 @@ insightsream-fe   ─ push ─▶ GitHub Actions: next build   + docker build �
 
 Tidak perlu token Railway di GitHub Secrets — integrasi GitHub bawaan Railway yang menangani deploy.
 
+### Muat di akun gratis Railway
+
+Semuanya berjalan di **satu project** dengan **3 service** + **1 volume** — pas dengan
+batas Free plan (1 project, maks. 3 service, 1 volume 0.5 GB, 0.5 GB RAM per service).
+Batas ini bisa berubah; cek https://railway.com/pricing.
+
+- Jangan tambah service keempat (mis. database terpisah) — SQLite di volume backend sudah cukup.
+- Domain `*.up.railway.app` dari **Generate Domain** dipakai apa adanya (custom domain tidak tersedia di Free).
+- Kalau kredit bulanan habis, service berhenti sampai siklus berikutnya.
+
 ---
 
 ## Setup sekali saja
@@ -97,7 +107,10 @@ Kalau CI merah, Railway menandai deploy sebagai *skipped* dan versi lama tetap j
 > deploy service yang dipanggil dulu (`ai`), baru pemanggilnya (`backend`), supaya
 > tidak ada jeda di mana backend memanggil endpoint yang belum ada.
 
-## Opsional: PR preview environment
+## Opsional: PR preview environment (butuh plan berbayar)
+
+> Di Free plan sebaiknya **jangan** diaktifkan: setiap PR environment menduplikasi
+> service dan volume, sehingga melewati batas 3 service / 1 volume.
 
 Railway → Project Settings → Environments → **Enable PR Environments**. Setiap PR
 mendapat environment sementara sendiri (ingat: buat volume dan isi `GROQ_API_KEY`
