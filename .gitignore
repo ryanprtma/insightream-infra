@@ -1,0 +1,11 @@
+# Service repos are cloned here side-by-side; each has its own git repo:
+#   ai/       -> ryanprtma/insightstream-ai
+#   backend/  -> ryanprtma/insightstream-be
+#   frontend/ -> ryanprtma/insightsream-fe
+/ai/
+/backend/
+/frontend/
+
+.env
+.DS_Store
+*.log
