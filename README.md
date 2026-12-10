@@ -52,7 +52,7 @@ git clone git@github.com:ryanprtma/insightsream-fe.git  frontend
 | `backend/`  | [ryanprtma/insightstream-be](https://github.com/ryanprtma/insightstream-be) |
 | `frontend/` | [ryanprtma/insightsream-fe](https://github.com/ryanprtma/insightsream-fe)   |
 
-Each service repo has its own CI (GitHub Actions) and deploys to Railway — see
+Each service repo has its own CI (GitHub Actions) and deploys to a PaaS host — see
 [DEPLOY.md](DEPLOY.md).
 
 ## Request flow
